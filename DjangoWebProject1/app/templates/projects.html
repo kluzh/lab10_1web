@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Проекты - Галерея{% endblock %}
+{% block header %}Галерея экологических проектов{% endblock %}
+
+{% block content %}
+<p class="text-right">
+    <a href="{% url 'links' %}">Назад</a> |
+    <a href="{% url 'index' %}">На главную</a>
+</p>
+
+<section id="gallery-section">
+    <h2>Инициативы по спасению природы в фото</h2>
+    <div class="gallery">
+        <img src="{% static 'app/content/images/wr-960.webp' %}" alt="Экологический проект 1">
+        <img src="{% static 'app/content/images/wr-961.webp' %}" alt="Экологический проект 2">
+        <img src="{% static 'app/content/images/wr-962.webp' %}" alt="Экологический проект 3">
+        <img src="{% static 'app/content/images/wr-960.webp' %}" alt="Экологический проект 4">
+        <img src="{% static 'app/content/images/wr-961.webp' %}" alt="Экологический проект 5">
+        <img src="{% static 'app/content/images/wr-962.webp' %}" alt="Экологический проект 6">
+        <img src="{% static 'app/content/images/wr-960.webp' %}" alt="Экологический проект 7">
+        <img src="{% static 'app/content/images/wr-961.webp' %}" alt="Экологический проект 8">
+        <img src="{% static 'app/content/images/wr-962.webp' %}" alt="Экологический проект 9">
+        <img src="{% static 'app/content/images/wr-960.webp' %}" alt="Экологический проект 10">
+    </div>
+</section>
+
+<section id="about-projects" style="margin-top: 40px; border-top: 2px solid #9EBF8B; padding-top: 20px;">
+    <h3>О реализованных проектах</h3>
+    <p>Все представленные фотографии демонстрируют реальные результаты акций «Сохраним лес» и проекта «360». Благодаря участию волонтеров удалось восстановить сотни гектаров лесных насаждений и очистить берега водоемов.</p>
+</section>
+{% endblock %}

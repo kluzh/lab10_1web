@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}{{ post_1.title }} - Блог{% endblock %}
+{% block header %}{{ post_1.title }}{% endblock %}
+
+{% block content %}
+<p class="text-right">
+    <a href="{% url 'blog' %}">← Назад к блогу</a>
+</p>
+
+<section>
+    <p style="font-size: 0.9em; color: #555;">
+        <em>Опубликовано: {{ post_1.posted|date:"d.m.Y H:i" }}</em>
+        {% if post_1.author %}| Автор: {{ post_1.author.username }}{% endif %}
+    </p>
+    {% if post_1.image %}
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="{{ post_1.image.url }}" alt="Картинка статьи" style="max-width: 100%; border-radius: 12px;" />
+    </div>
+    {% endif %}
+    <div style="margin-top: 20px; line-height: 1.8; border-bottom: 2px solid #9EBF8B; padding-bottom: 20px;">
+        {{ post_1.full_content|linebreaks }}
+    </div>
+
+    <!-- БЛОК КОММЕНТАРИЕВ -->
+    <h3 style="margin-top: 30px;">Комментарии ({{ comments.count }})</h3>
+
+    {% for comment in comments %}
+    <div style="background: rgba(158, 191, 139, 0.15); padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #7ca664;">
+        <p style="margin: 0 0 5px 0; font-weight: bold; color: #1a3314;">
+            {{ comment.author.username }}
+            <span style="font-weight: normal; font-size: 0.85em; color: #666; margin-left: 10px;">
+                {{ comment.date|date:"d.m.Y H:i" }}
+            </span>
+        </p>
+        <p style="margin: 0; color: #333;">{{ comment.text|linebreaksbr }}</p>
+    </div>
+    {% empty %}
+    <p>Комментариев пока нет. Будьте первым!</p>
+    {% endfor %}
+
+    <!-- ФОРМА ДОБАВЛЕНИЯ КОММЕНТАРИЯ -->
+    <div style="margin-top: 40px; background: rgba(255,255,255,0.6); padding: 20px; border-radius: 8px;">
+        {% if user.is_authenticated %}
+        <h4>Оставить комментарий</h4>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.text.label_tag }}
+                {{ form.text }}
+                {{ form.text.errors }}
+            </div>
+            <button type="submit" class="btn-submit">Отправить</button>
+        </form>
+        {% else %}
+        <h4 style="color: #b00020;">Чтобы оставить комментарий, пожалуйста, <a href="{% url 'login' %}">авторизуйтесь</a>.</h4>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

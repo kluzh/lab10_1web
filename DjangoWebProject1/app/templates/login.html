@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Вход{% endblock %}
+{% block header %}Авторизация{% endblock %}
+
+{% block content %}
+<p class="text-right"><a href="{% url 'index' %}">На главную</a></p>
+
+<section>
+    {% if form.errors %}
+    <p class="errorlist">Неверное имя пользователя или пароль.</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Имя пользователя:</label>
+            {{ form.username }}
+        </div>
+        <div class="form-group">
+            <label for="id_password">Пароль:</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="btn-submit">Войти</button>
+    </form>
+    <p>Нет аккаунта? <a href="{% url 'registration' %}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

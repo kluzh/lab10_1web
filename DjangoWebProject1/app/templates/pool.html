@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Обратная связь{% endblock %}
+{% block header %}Обратная связь{% endblock %}
+
+{% block content %}
+<p class="text-right">
+    <a href="{% url 'projects' %}">Назад</a> |
+    <a href="{% url 'index' %}">На главную</a>
+</p>
+
+<section id="feedback-section">
+    <h2>Оставьте свой отзыв</h2>
+
+    {% if form != None %}
+    <form method="post" action="">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.rating.label_tag }} <div>{{ form.rating }}</div> {{ form.rating.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.liked_sections.label_tag }} <div>{{ form.liked_sections }}</div> {{ form.liked_sections.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.device.label_tag }} {{ form.device }} {{ form.device.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.wishes.label_tag }} {{ form.wishes }} {{ form.wishes.errors }}
+        </div>
+        <button type="submit" class="btn-submit">Отправить отзыв</button>
+    </form>
+    {% else %}
+    <div class="success-message">
+        <h3>Спасибо за ваш отзыв, {{ data.name }}!</h3>
+        <h4>Ваши ответы:</h4>
+        <ul>
+            <li><strong>Оценка сайта:</strong> {{ data.rating }} из 10</li>
+            <li><strong>Устройство:</strong> {{ data.device_display }}</li>
+            <li>
+                <strong>Понравилось:</strong>
+                {% if data.liked %}{{ data.liked|join:", " }}{% else %}(Ничего не выбрано){% endif %}
+            </li>
+            <li><strong>Пожелания:</strong> {{ data.wishes|default:"(Без пожеланий)" }}</li>
+        </ul>
+        <br>
+        <a href="{% url 'pool' %}" class="btn-link">Оставить ещё один отзыв</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        var $btn = $('button[type="submit"]');
+        $btn.mouseover(function () { $(this).css('color', '#FFD700'); });
+        $btn.mouseout(function () { $(this).css('color', 'white'); });
+
+        var $fields = $('form input[type="text"], form input[type="number"], form textarea, form select');
+        $fields.focus(function () { $(this).css('background-color', '#FFFACD'); });
+        $fields.blur(function () { $(this).css('background-color', 'white'); });
+    });
+</script>
+{% endblock %}

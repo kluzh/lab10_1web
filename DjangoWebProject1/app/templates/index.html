@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Главная - Экологическая культура{% endblock %}
+
+{% block content %}
+<div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+    <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner" style="border-radius: 12px; overflow: hidden; max-height: 400px;">
+        <div class="carousel-item active">
+            <img src="{% static 'app/content/images/banner1.jpg' %}" alt="Первый слайд" class="d-block w-100" style="object-fit: cover;" />
+            <div class="carousel-caption d-none d-md-block">
+                <h3>Сохраним лес вместе</h3>
+                <p>Каждое посаженное дерево — вклад в будущее.</p>
+                <a class="btn btn-success" href="{% url 'projects' %}">Узнать больше</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'app/content/images/banner2.jpg' %}" alt="Второй слайд" class="d-block w-100" style="object-fit: cover;" />
+            <div class="carousel-caption d-none d-md-block">
+                <h3>Чистые водоемы</h3>
+                <p>Волонтерские акции по очистке рек и озер.</p>
+                <a class="btn btn-success" href="{% url 'links' %}">Статистика</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'app/content/images/banner3.jpg' %}" alt="Третий слайд" class="d-block w-100" style="object-fit: cover;" />
+            <div class="carousel-caption d-none d-md-block">
+                <h3>Экологическая культура</h3>
+                <p>Присоединяйтесь к нашему блогу и узнавайте новое.</p>
+                <a class="btn btn-success" href="{% url 'blog' %}">Перейти в блог</a>
+            </div>
+        </div>
+    </div>
+    <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Предыдущий</span>
+    </a>
+    <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Следующий</span>
+    </a>
+</div>
+
+<p class="text-right"><a href="{% url 'projects' %}">Назад</a> | <a href="{% url 'links' %}">Вперед</a></p>
+
+<section id="event1">
+    <h2><span class="moving-element">☘️</span> Введение</h2>
+    <img src="{% static 'app/content/images/title.jpeg' %}">
+    <p>Забота об окружающей среде и бережное использование природных богатств — одни из главных задач государства, от которых напрямую зависит здоровье будущих поколений. Сегодня экологическое благополучие является <span class="tooltip" data-title="Цели национального проекта">одной из национальных целей</span> развития Российской Федерации на период до 2030 года. Речь идет не только о промышленных выбросах или переработке отходов, но и о формировании новой, осознанной модели поведения каждого человека. Экологическая культура становится основой для устойчивого развития общества, где сохранение природы — естественная часть повседневной жизни.</p>
+</section>
+
+<section id="event2">
+    <h3>Лесной потенциал</h3>
+    <p>Россия обладает огромным лесным потенциалом. Наши леса выполняют ключевую функцию поддержания углеродного баланса в атмосфере, являясь естественным фильтром воздуха. Сохранение и приумножение этого богатства — одна из приоритетных задач. Благодаря таким инициативам, как проект «Сохраним лес» и работа волонтеров, пострадавшие от пожаров участки получают новую жизнь: только за последние годы высажены сотни тысяч саженцев сосны и дуба в различных регионах страны — от Подмосковья до Сибири. Каждое посаженное дерево — это вклад в будущее, который может сделать каждый.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        $('#myCarousel').carousel({
+            interval: 3000,
+            pause: "hover"
+        });
+    });
+</script>
+{% endblock %}

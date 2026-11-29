@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Добавление статьи{% endblock %}
+{% block header %}Добавление статьи{% endblock %}
+
+{% block content %}
+    <p class="text-right"><a href="{% url 'blog' %}">← Назад к блогу</a></p>
+    <section>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">{{ form.as_p }}</div>
+            <button type="submit" class="btn-submit">Сохранить статью</button>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Блог - Экологические проекты{% endblock %}
+{% block header %}Блог об экологических проектах{% endblock %}
+
+{% block content %}
+<p class="text-right">
+    <a href="{% url 'index' %}">На главную</a>
+</p>
+
+<section>
+    {% for post in posts %}
+    <article style="margin-bottom: 30px; border-bottom: 1px solid #9EBF8B; padding-bottom: 15px;">
+        <h2> {{ post.title }}</h2>
+        <p style="font-size: 0.9em; color: #555;">
+            <em>Опубликовано: {{ post.posted|date:"d.m.Y H:i" }}</em>
+            {% if post.author %}
+            | Автор: {{ post.author.username }}
+            {% endif %}
+        </p>
+        <p><b>Кратко:</b> {{ post.short_content }}</p>
+        <p>
+            <a href="{% url 'blogpost' parametr=post.id %}" class="btn-submit" style="display:inline-block; text-decoration:none; font-size: 0.9em; padding: 8px 15px;">
+                Читать далее
+            </a>
+        </p>
+    </article>
+    {% empty %}
+    <p>Пока нет ни одной статьи. Добавьте их через административный раздел.</p>
+    {% endfor %}
+</section>
+{% endblock %}

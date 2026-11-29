@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Стили -->
+    <link rel="stylesheet" href="{% static 'app/content/site.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <title>{% block title %}Экологическая культура{% endblock %}</title>
+</head>
+<body>
+    <div class="layout">
+        <aside>
+            <ul class="nav-menu">
+                <li><a href="{% url 'index' %}">О событии</a></li>
+                <li><a href="{% url 'links' %}">Дополнительно</a></li>
+                <li><a href="{% url 'projects' %}">Проекты</a></li>
+                <li><a href="{% url 'blog' %}">Блог</a></li>
+                <li><a href="{% url 'pool' %}">Обратная связь</a></li>
+                <li><a href="{% url 'videopost' %}">Видео</a></li>
+                {% if user.is_superuser %}
+                <li><a href="{% url 'newpost' %}">Новая статья</a></li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                <li><span style="color:#1a3314;">Вы вошли как <b>{{ user.username }}</b></span></li>
+                <li>
+                    <form method="post" action="{% url 'custom_logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="background:none; border:none; color:#1a3314; cursor:pointer; font-family:inherit; font-size:inherit; padding:0; text-decoration:underline;">
+                            Выход
+                        </button>
+                    </form>
+                </li>
+                {% else %}
+                <li><a href="{% url 'registration' %}">Регистрация</a></li>
+                <li><a href="{% url 'login' %}">Вход</a></li>
+                {% endif %}
+            </ul>
+        </aside>
+
+        <main>
+            <div class="header-banner">
+                <h1>{% block header %}Экологическая культура и бережное природоиспользование в России{% endblock %}</h1>
+            </div>
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- Сначала jQuery (только один раз!) -->
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <!-- Затем Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <!-- Затем Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+
+    <!-- Блок для скриптов конкретных страниц (сработает ПОСЛЕ Bootstrap) -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

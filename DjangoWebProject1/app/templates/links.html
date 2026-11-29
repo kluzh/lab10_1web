@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Дополнительно - Статистика{% endblock %}
+{% block header %}Экология сегодня{% endblock %}
+
+{% block content %}
+<p class="text-right"><a href="{% url 'index' %}">Назад</a> | <a href="{% url 'index' %}">На главную</a> | <a href="{% url 'projects' %}">Вперед</a></p>
+
+<section id="stats">
+    <h3>Статистика участников проектов</h3>
+    <table class="eco-table">
+        <!-- Таблица остается без изменений -->
+        <thead>
+            <tr>
+                <th class="text-center">Название проекта</th>
+                <th class="text-center">Кол-во участников</th>
+                <th class="text-center">Период проведения</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-left">Всероссийская акция «Сохраним лес»</td>
+                <td class="text-right">Более 1 200 000 человек</td>
+                <td class="text-center">2014–2025 г</td>
+            </tr>
+            <tr>
+                <td class="text-left">Экологический проект «360»</td>
+                <td class="text-right">Более 173 000 человек</td>
+                <td class="text-center">2011–2025 г</td>
+            </tr>
+            <tr>
+                <td class="text-left">Конкурс «Общий сбор»</td>
+                <td class="text-right">Более 8 000 человек</td>
+                <td class="text-center">2025 год</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr class="table-footer">
+                <td class="text-right"><b>Всего участников</b></td>
+                <td colspan="2" class="text-center"><b>Около 1 500 000 человек</b></td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+
+<section id="eco-list-section">
+    <h3>Направления деятельности</h3>
+    <ul class="custom-features-list">
+        <!-- Списки остаются без изменений -->
+        <li>
+            <img src="{% static 'app/content/images/icon1.png' %}" width="15" alt="*"> <strong>Восстановление лесных массивов</strong>
+            <ul>
+                <li>Проведение системных акций по высадке деревьев на территориях, где лес не может восстановиться самостоятельно (гари, вырубки, пустоши).</li>
+                <li>География проектов охватывает десятки регионов — от Краснодарского края до Иркутской области.</li>
+                <li>Реализация инициативы «Сохраним лес»: Восстановление участков, пострадавших от пожаров.</li>
+                <li>Результаты: высадка сотен тысяч саженцев в различных регионах страны.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>&#127778; Сохранение и очистка водных объектов</strong>
+            <ul>
+                <li>Всероссийская акция «Вода России»: объединение волонтеров, сбор и утилизация тысяч тонн мусора.</li>
+                <li>Обустройство зон отдыха с использованием скамеек из переработанного пластика.</li>
+                <li>Проект «Уникальные водоемы России»: объединение усилий властей, бизнеса и волонтеров.</li>
+            </ul>
+        </li>
+    </ul>
+</section>
+
+<section id="orgs">
+    <h3>Экологические организации</h3>
+    <div class="text-center">
+        <map name="map1">
+            <area href="https://greenpatrol.ru/" shape="rect" coords="238,198,72,31" alt="gp">
+            <area href="https://ru.wikipedia.org/wiki/WWF" shape="rect" coords="362,40,504,208" alt="wwf">
+            <area href="https://ru.wikipedia.org/wiki/greenpeace" shape="rect" coords="571,75,1027,168" alt="gpc">
+        </map>
+        <img src="{% static 'app/content/images/logos.png' %}" usemap="#map1" alt="logos">
+        <p>
+            <a href="https://greenpatrol.ru/"><i class="fas fa-shield-alt"></i> Зеленый патруль</a> |
+            <a href="https://ru.wikipedia.org/wiki/WWF"><i class="fas fa-paw"></i> WWF</a> |
+            <a href="https://ru.wikipedia.org/wiki/greenpeace"><i class="fas fa-dove"></i> Greenpeace</a>
+            <div class="gallery">
+                <a href="https://greenpatrol.ru/" target="_blank"><img src="{% static 'app/content/images/wr-960.webp' %}" alt="Экологический проект 1"></a>
+                <a href="https://ru.wikipedia.org/wiki/WWF" target="_blank"><img src="{% static 'app/content/images/wr-961.webp' %}" alt="Экологический проект 2"></a>
+                <a href="https://ru.wikipedia.org/wiki/greenpeace" target="_blank"><img src="{% static 'app/content/images/wr-962.webp' %}" alt="Экологический проект 3"></a>
+            </div>
+        </p>
+    </div>
+</section>
+{% endblock %}
